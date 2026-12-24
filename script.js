@@ -213,4 +213,18 @@ const plan = (e) => {
 for (const input of [from, to, weekend]) input.addEventListener('input', plan);
 $('#power').hidden = false;
 plan();
+
+// ---- Copy the email address
+const copy = $('#copy');
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.setAttribute('aria-live', 'polite');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('.mail a').textContent);
+      copy.textContent = 'Copied';
+    } catch { copy.textContent = 'Could not copy'; }
+    setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
+  });
+}
 }
