@@ -169,3 +169,5 @@ footer .cv{margin:8px 8px 0 0}
 @keyframes flow{to{background-position:22px 0}}
 @media(max-width:680px){.lanes{grid-template-columns:minmax(0,1fr);gap:28px}.both::before,.both::after{left:32px;right:auto;width:6px;height:28px;transform:none;animation:none;background:repeating-linear-gradient(var(--ink) 0 7px,transparent 7px 14px)}.both::before{top:-28px}.both::after{top:100%}}
 .degree{margin:20px 0 0}
+.story{margin-top:28px}.story h3{font-size:24px;line-height:1.2;margin:0 0 8px}
+.story p{font-size:clamp(19px,2vw,25px);line-height:1.45;max-width:46em;margin:0}
