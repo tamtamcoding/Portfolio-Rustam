@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Saira+Semi+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,11 +25,15 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="wrap intro">
+    <!-- To use a photo, replace the span with <img src="photo.jpg" alt="Rustam Arifin"> -->
+    <div class="porthole"><span>RA</span></div>
+    <div>
     <h1>I move enterprise workloads to the cloud and keep them running</h1>
     <p>Cloud Operations Manager at BMW Group in Cyberjaya, Malaysia, working across AWS and Azure for the APAC region.</p>
+    </div>
   </div>
 
-  <svg class="scene" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A cargo ship being loaded by a harbour crane. Its containers are labelled with tools: Terraform, AWS, Docker, GitHub Actions, EKS, Azure, ArgoCD, Splunk, Python, Wiz and CloudWatch.">
+  <svg class="scene" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A cargo ship being loaded by a harbour crane. Its containers are labelled with tools: Terraform, AWS, Docker, GitHub Actions, EKS, Azure, ArgoCD, Splunk, Python, Wiz and CloudWatch.">
     <defs>
       <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea1"/><stop offset="1" class="sea2"/></linearGradient>
       <g id="box">
@@ -39,15 +44,19 @@
       </g>
     </defs>
 
-    <circle class="sun" cx="1190" cy="150" r="74"/>
+    <g class="stars"><path d="M760 40h.1M930 84h.1M1060 30h.1M1330 60h.1M1290 250h.1M640 120h.1M380 150h.1M1400 170h.1M1180 34h.1"/></g>
+    <g class="sun" id="sun"><circle cx="1190" cy="150" r="74"/><g class="craters"><circle cx="1212" cy="126" r="14"/><circle cx="1176" cy="176" r="10"/><circle cx="1226" cy="172" r="7"/></g></g>
+    <g class="gull"><path d="M0 0q12-14 24 0q12-14 24 0M70 30q9-10 18 0q9-10 18 0"/></g>
     <path class="far" d="M0 372C120 330 230 318 350 336S560 296 700 318s230-22 350 4 240-26 390 6v90H0z"/>
     <path class="mid" d="M860 400v-48h40v-40h34v40h60v-70h12v70h90v-26h50v26h70v-88h12v88h212v60z"/>
 
     <rect y="392" width="1440" height="128" fill="url(#sea)"/>
-    <path class="glint" d="M1130 420h150M1170 438h210M1090 470h120M330 486h90M1250 494h130"/>
+    <path class="glint a" d="M1130 420h150M1170 438h210M1090 470h120M330 486h90M1250 494h130"/>
+    <path class="glint b" d="M320 412h80M340 500h120M700 492h160M960 508h90"/>
 
     <!-- ship -->
     <g class="ship">
+      <g class="smoke"><circle cx="1086" cy="70" r="13"/><circle cx="1086" cy="70" r="13"/><circle cx="1086" cy="70" r="13"/></g>
       <path class="shade" d="M370 452h790l-40 22H420z" opacity=".35"/>
       <path class="house" d="M1034 150h96v190h-96z"/><path d="M1104 150h26v190h-26z" fill-opacity=".14"/>
       <path class="house" d="M1018 134h128v20h-128z"/>
@@ -69,6 +78,7 @@
         <g transform="translate(870 222)"><use href="#box" color="#ffc93c"/><text class="d" x="74" y="37">Splunk</text></g>
         <g transform="translate(720 162)"><use href="#box" color="#ffc93c"/><text class="d" x="74" y="37">Python</text></g>
         <g transform="translate(870 162)"><use href="#box" color="#0f6a73"/><text x="74" y="37">Wiz</text></g>
+        <g transform="translate(570 162)"><use href="#box" color="#c8321f"/><text x="74" y="37">CloudWatch</text></g>
       </g>
     </g>
 
@@ -76,16 +86,13 @@
     <path class="quay" d="M0 384h300v136H0z"/><path d="M0 384h300v10H0z" fill="#fff" fill-opacity=".25"/><path d="M276 394h24v126h-24z" fill-opacity=".25"/>
     <g class="crane" fill="none">
       <path d="M92 384V66M236 384V66M92 384l144-130M92 254h144M92 254L236 90" stroke-width="13"/>
-      <path d="M20 66h690" stroke-width="18"/>
-      <path d="M164 60V8M164 10L30 62M164 10l300 50M164 10l530 50" stroke-width="6"/>
+      <path d="M20 66h1000" stroke-width="18"/>
+      <path d="M164 60V8M164 10L30 62M164 10l300 50M164 10l840 50" stroke-width="6"/>
     </g>
-    <path class="crane2" d="M196 76h56v40h-56zM76 372h32v14H76zM220 372h32v14h-32zM614 60h60v20h-60z"/>
-    <g class="load">
-      <path d="M622 78v44M666 78v44" stroke="#12262b" stroke-width="3"/>
-      <path d="M582 118h124v8H582z" fill="#12262b"/>
-      <g class="boxes" text-anchor="middle" transform="translate(570 126)"><use href="#box" color="#c8321f"/><text x="74" y="37">CloudWatch</text></g>
-    </g>
+    <path class="crane2" d="M196 76h56v40h-56zM76 372h32v14H76zM220 372h32v14h-32z"/>
+    <g id="trolley"><path class="crane2" d="M-30 60h60v20h-60z"/><path id="cable" d="M-22 78V150M22 78V150" stroke="#12262b" stroke-width="3"/><path id="hook" d="M-62-10H62v10H-62z" fill="#12262b"/></g>
   </svg>
+  <div class="bill"><div class="wrap" id="bill" aria-live="polite"><b>CloudWatch</b><span>Monitoring on AWS, alongside Azure Monitor, Grafana k6 and Splunk.</span></div></div>
 </header>
 
 <main id="main">
@@ -148,7 +155,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Personal project: a release that starts from one version tag</h2>
-      <p>A GitHub Actions pipeline design for a monorepo holding Java, Python and Node.js services. It looks for what changed, builds only that, and stops at either security gate if a finding is high or critical. Node.js is the first service written into it.</p>
+      <p>A GitHub Actions pipeline design for a monorepo of services. It finds what changed, builds only that, and stops at either security gate: a failed SonarQube quality gate, or a high or critical finding in the image. A small Node.js service is the first one in it.</p>
     </div>
     <ol class="steps">
       <li><b>Tag</b><span>Push <code>v1.2.0-dev</code>; version and environment are read from it</span></li>
@@ -159,7 +166,13 @@
       <li><b>Push</b><span>Tag the image and send it to Amazon ECR</span></li>
       <li><b>Deploy</b><span>Start CodeDeploy and wait for its result</span></li>
     </ol>
-    <p>The AWS side is split into Terraform modules for the VPC, load balancer, ECS, IAM, security groups and CodeDeploy, with separate dev and prod environments.</p>
+    <div class="sim" id="sim" hidden>
+      <label for="case">Try a release</label>
+      <select id="case"><option value="-1">Everything passes</option><option value="2">Code fails the quality gate</option><option value="4">Image has a critical finding</option></select>
+      <button type="button" id="run">Push the tag</button>
+      <p id="log" role="status">A simulation of the pipeline, nothing is deployed.</p>
+    </div>
+    <p>The AWS side is split into Terraform modules for the VPC, load balancer, ECS, ECR, IAM, security groups and CodeDeploy, with separate dev and prod environments.</p>
     <a class="btn" href="https://github.com/tamtamcoding/monorepo-cicd">monorepo-cicd on GitHub</a>
   </div>
 </section>
@@ -204,5 +217,6 @@
     <a class="btn ghost" href="https://github.com/tamtamcoding">tamtamcoding on GitHub</a>
   </div>
 </footer>
+<script src="script.js"></script>
 </body>
 </html>
