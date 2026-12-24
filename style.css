@@ -6,7 +6,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3,.name,.steps b,.net b,.racks b,.figs dt,.boxes,.hull{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif}
+h1,h2,h3,.name,.steps b,.figs dt,.boxes,.hull{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif}
 h1,h2{line-height:1.05;margin:0 0 16px;text-wrap:balance;font-weight:700}
 h1{font-size:clamp(34px,4.6vw,54px);max-width:17em}
 h2{font-size:clamp(28px,3.4vw,42px);max-width:18em}
@@ -45,19 +45,6 @@ section,footer{padding-block:clamp(44px,6vw,88px)}
 code{font-size:.92em;overflow-wrap:anywhere}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.split+.split{margin-top:clamp(56px,7vw,104px)}
-.flip>:first-child{order:2}
-.net span{display:block;font-size:15px;margin-bottom:8px}
-.net b{display:block;padding:12px 14px;font-size:19px;line-height:1.2}
-.out{margin:0 0 0 28px;padding:0 0 18px 14px;border-left:4px solid var(--red);font-weight:600}
-.vpc{background:var(--panel);padding:18px}
-.pub,.priv{padding:14px;border:2px dashed var(--line)}
-.pub{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-bottom:14px}.pub span{grid-column:1/-1}
-.pub b{background:var(--sun);color:var(--dark)}.priv b{background:#0f6a73;color:#fff}
-.racks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.racks li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:20px 22px;background:var(--red);color:#fff}
-.racks li:nth-child(2){background:var(--sun);color:var(--dark)}.racks li:nth-child(3){background:#0f6a73}
-.racks b{font-size:26px;line-height:1.1}
 
 .sun-band{background:var(--sun);color:var(--dark)}
 footer{background:var(--red);color:#fff}
@@ -79,7 +66,7 @@ dl,dd{margin:0}
 .certs li{background:var(--dark);color:#fff;padding:12px 18px;font-weight:600}
 
 @media(max-width:1000px){.figs{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:8.5em 1fr;gap:12px;align-items:baseline}.steps b{margin:0}.steps code{display:inline}}
-@media(max-width:680px){.jobs li{grid-template-columns:minmax(0,1fr)}.figs div{padding:16px 14px}.split{grid-template-columns:minmax(0,1fr)}.flip>:first-child{order:0}nav{column-gap:16px}.name{flex-basis:100%}}
+@media(max-width:680px){.jobs li{grid-template-columns:minmax(0,1fr)}.figs div{padding:16px 14px}.split{grid-template-columns:minmax(0,1fr)}nav{column-gap:16px}.name{flex-basis:100%}}
 
 /* theme picked with the sun or moon */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -120,7 +107,7 @@ dl,dd{margin:0}
 .glint{animation:drift 6s ease-in-out infinite alternate}.glint.b{animation-duration:8s;animation-direction:alternate-reverse}
 .gull{animation:fly 38s linear infinite}
 .smoke circle{animation:puff 6s linear infinite}.smoke circle:nth-child(2){animation-delay:2s}.smoke circle:nth-child(3){animation-delay:4s}
-@supports(animation-timeline:view()){.jobs li,.racks li,.certs li,.net{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@supports(animation-timeline:view()){.jobs li,.certs li{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steps li,.btn{transition:none}.steps .now::after,::view-transition-old(root),::view-transition-new(root){animation:none}}
 @keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
@@ -133,12 +120,6 @@ dl,dd{margin:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--night:1}}
 :root[data-theme=dark]{--night:1}
 
-.filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.filter[hidden]{display:none}
-.filter div{display:flex;flex-wrap:wrap;gap:6px}.filter span,.filter p{font-weight:600;margin:0}
-.filter button{font:600 16px Barlow,sans-serif;min-height:44px;padding:6px 16px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
-.filter button:hover{text-decoration:underline}
-.filter button[aria-pressed=true]{background:var(--sun);color:var(--dark)}
-.jobs li>*{transition:opacity .25s}.jobs .off>*{opacity:.3}
 .lost{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:var(--sea);color:#fff}
 .lost svg{width:min(320px,70vw);margin-bottom:24px}
 
@@ -161,8 +142,7 @@ footer .cv{margin:8px 8px 0 0}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
 
 .ice{background:var(--panel)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,4vw,56px);margin-top:28px}
-.three h3,.dials h3{font-size:24px;line-height:1.2;margin:0 0 6px}
+.dials h3{font-size:24px;line-height:1.2;margin:0 0 6px}
 .power{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px clamp(28px,5vw,72px);align-items:center;margin-top:32px;padding:clamp(20px,3vw,36px);background:var(--sea);color:#fff}
 .power[hidden]{display:none}
 .dials label{display:flex;justify-content:space-between;font-weight:600}
@@ -172,7 +152,7 @@ footer .cv{margin:8px 8px 0 0}
 #grid span{font-size:14px;line-height:1}#grid small{grid-column:span 6;font-size:13px}
 #grid i{height:clamp(16px,2vw,24px);background:#06323a;transition:background .3s}#grid .on{background:var(--sun)}
 #saved{margin:16px 0 4px;font-weight:600}#saved b{display:block;font:700 clamp(26px,3vw,38px)/1.1 "Saira Semi Condensed",sans-serif;color:var(--sun)}
-@media(max-width:680px){.three,.power{grid-template-columns:minmax(0,1fr)}#grid{gap:2px}}
+@media(max-width:680px){.power{grid-template-columns:minmax(0,1fr)}#grid{gap:2px}}
 @media(prefers-reduced-motion:reduce){#grid i{transition:none}}
 
 .duty{margin-top:32px}.duty h3{font-size:24px;line-height:1.2;margin:0 0 14px}
@@ -188,3 +168,4 @@ footer .cv{margin:8px 8px 0 0}
 @media(prefers-reduced-motion:no-preference){.both::before,.both::after{animation:flow 1s linear infinite}}
 @keyframes flow{to{background-position:22px 0}}
 @media(max-width:680px){.lanes{grid-template-columns:minmax(0,1fr);gap:28px}.both::before,.both::after{left:32px;right:auto;width:6px;height:28px;transform:none;animation:none;background:repeating-linear-gradient(var(--ink) 0 7px,transparent 7px 14px)}.both::before{top:-28px}.both::after{top:100%}}
+.degree{margin:20px 0 0}
