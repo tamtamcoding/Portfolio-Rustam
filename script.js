@@ -174,4 +174,43 @@ for (const tool of ['AWS', 'Azure', 'Terraform', 'GitHub Actions', 'ArgoCD', 'Do
   });
   chips.append(chip);
 }
+
+// ---- CV button: the page drops into the container while the file downloads
+for (const link of all('.cv')) {
+  link.addEventListener('click', () => {
+    const label = $('b', link);
+    link.classList.remove('go');
+    void link.offsetWidth; // restart the animation on a second click
+    link.classList.add('go');
+    label.textContent = 'CV on its way';
+    clearTimeout(link.timer);
+    link.timer = setTimeout(() => { link.classList.remove('go'); label.textContent = 'Download my CV'; }, 4000);
+  });
+}
+
+// ---- Power schedule
+const grid = $('#grid'), from = $('#from'), to = $('#to'), weekend = $('#weekend');
+grid.innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, d) =>
+  `<span>${day}</span>` + Array.from({ length: 24 }, (_, h) => `<i style="transition-delay:${h * 8 + d * 25}ms"></i>`).join('')).join('')
+  + '<span></span>' + [0, 6, 12, 18].map((h) => `<small>${String(h).padStart(2, '0')}:00</small>`).join('');
+const cells = [...grid.querySelectorAll('i')];
+const clock = (h) => `${String(h).padStart(2, '0')}:00`;
+const plan = (e) => {
+  let a = Number(from.value), b = Number(to.value);
+  if (a >= b) {
+    if (e?.target === from) { b = a + 1; to.value = b; } else { a = b - 1; from.value = a; }
+  }
+  for (const [input, h] of [[from, a], [to, b]]) {
+    $(`#${input.id}-out`).textContent = clock(h);
+    input.setAttribute('aria-valuetext', clock(h));
+  }
+  cells.forEach((cell, i) => cell.classList.toggle('on', (i < 120 || weekend.checked) && i % 24 >= a && i % 24 < b));
+  const hours = (b - a) * (weekend.checked ? 7 : 5);
+  const big = document.createElement('b');
+  big.textContent = `${Math.round(100 - hours / 1.68)}% fewer running hours`;
+  $('#saved').replaceChildren(big, ` ${hours} of 168 hours a week`);
+};
+for (const input of [from, to, weekend]) input.addEventListener('input', plan);
+$('#power').hidden = false;
+plan();
 }
