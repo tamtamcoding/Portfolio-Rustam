@@ -132,3 +132,12 @@ dl,dd{margin:0}
 :root{--night:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--night:1}}
 :root[data-theme=dark]{--night:1}
+
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.filter[hidden]{display:none}
+.filter div{display:flex;flex-wrap:wrap;gap:6px}.filter span,.filter p{font-weight:600;margin:0}
+.filter button{font:600 16px Barlow,sans-serif;min-height:44px;padding:6px 16px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.filter button:hover{text-decoration:underline}
+.filter button[aria-pressed=true]{background:var(--sun);color:var(--dark)}
+.jobs li>*{transition:opacity .25s}.jobs .off>*{opacity:.3}
+.lost{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:var(--sea);color:#fff}
+.lost svg{width:min(320px,70vw);margin-bottom:24px}

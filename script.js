@@ -155,4 +155,23 @@ run.addEventListener('click', async () => {
   if (!failed) log.textContent = 'Released. v1.2.0 is running in dev.';
   run.disabled = false;
 });
+
+// ---- Filter the experience list by tool
+const jobs = all('.jobs li'), chips = $('#filter [role=group]'), count = $('#filter [role=status]');
+const uses = (li, tool) => li.dataset.tools.split(',').includes(tool);
+$('#filter').hidden = false;
+for (const tool of ['AWS', 'Azure', 'Terraform', 'GitHub Actions', 'ArgoCD', 'Docker', 'Java']) {
+  const chip = document.createElement('button');
+  chip.type = 'button';
+  chip.textContent = tool;
+  chip.setAttribute('aria-pressed', 'false');
+  chip.addEventListener('click', () => {
+    const on = chip.getAttribute('aria-pressed') !== 'true';
+    for (const c of chips.children) c.setAttribute('aria-pressed', String(on && c === chip));
+    for (const li of jobs) li.classList.toggle('off', on && !uses(li, tool));
+    const n = jobs.filter((li) => uses(li, tool)).length;
+    count.textContent = on ? `${tool}: ${n} ${n === 1 ? 'role' : 'roles'}` : '';
+  });
+  chips.append(chip);
+}
 }
